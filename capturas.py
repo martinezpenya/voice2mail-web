@@ -31,6 +31,7 @@ SHOTS = {
     "transcripcion": ("6_transcripcion", None),
     "movil": ("6b_transcripcion_movil", None),
     "nota": ("3_nota_error", 1468),
+    "seleccion": ("3c_seleccion", None),
     "configuracion": ("4_configuracion", None),
 }
 WIDTH = 540  # la mitad de la captura: nítida en pantallas de alta densidad

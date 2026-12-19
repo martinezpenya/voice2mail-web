@@ -32,14 +32,14 @@ APK_URL = f"https://github.com/{REPO}/releases/latest/download/voice2mail.apk"
 # Al publicar una versión: crear la release vX.Y.Z con voice2mail.apk y actualizar esto.
 # None = aún no hay ninguna release: no se genera version.json.
 RELEASE = {
-    "version": "0.4.0",
-    "build": 5,
-    "sha256": "e5fcb9bdfc6496aa2c091d79cceb675f7df09654c79b5c9646e30b09e5284924",
-    "size": 39154097,
+    "version": "0.5.0",
+    "build": 6,
+    "sha256": "0189e6bb11cf941eb669f9243f3f2f6a5660bb53bbb514c8af47fa560ea107e5",
+    "size": 39161493,
     "notes": {
-        "es": "Mejor transcripción en valenciano, modelo «Máxima calidad», tocar para grabar y descarga con la pantalla apagada.",
-        "ca": "Millor transcripció en valencià, model «Màxima qualitat», tocar per a gravar i descàrrega amb la pantalla apagada.",
-        "en": "Better Valencian transcription, “Best quality” model, tap to record and downloads with the screen off.",
+        "es": "Mantén pulsada una nota para seleccionar varias y borrarlas de una vez.",
+        "ca": "Mantín premuda una nota per a seleccionar-ne diverses i esborrar-les d'una vegada.",
+        "en": "Touch and hold a note to select several and delete them at once.",
     },
 }
 YEAR = 2026
@@ -165,11 +165,12 @@ TEXTS = {
                  "Mientras grabas ves el tiempo y el nivel de la voz. Si quieres, el móvil vibra al empezar y al acabar (Configuración → Vibrar al grabar)."],
                 "Debajo del botón ves a quién se enviará la nota y, al terminar, el aviso «Enviada a…».",
             ]),
-            ("notas", "Tus notas", "nota", [
+            ("notas", "Tus notas", "seleccion", [
                 "En «Últimas notas» ves cada nota con su estado: transcribiendo, enviada, sin red o con error. Tócala para ver el texto completo.",
                 ["<strong>Sin red:</strong> no hay que hacer nada. La app lo vuelve a intentar sola cuando vuelve la conexión.",
                  "<strong>Error:</strong> la nota explica qué ha pasado (por ejemplo, una contraseña incorrecta) y tiene un botón para reintentar o revisar la configuración.",
-                 "Desde una nota puedes copiar el texto, compartirlo con otra app, reenviarla o borrarla."],
+                 "Desde una nota puedes copiar el texto, compartirlo con otra app, reenviarla o borrarla.",
+                 "<strong>Borrar varias a la vez:</strong> mantén pulsada una nota para empezar a seleccionar, toca las demás que quieras (o «Seleccionar todas», arriba) y pulsa la papelera. Se borran también sus grabaciones; los correos ya enviados no cambian. Para salir sin borrar, pulsa la ✕ o atrás."],
                 "Con <strong>«Revisar antes de enviar»</strong> la app te enseña el texto antes de mandarlo para que lo corrijas.",
             ]),
             ("ajustes", "Otros ajustes", "configuracion", [
@@ -340,11 +341,12 @@ TEXTS = {
                  "Mentre graves veus el temps i el nivell de la veu. Si vols, el mòbil vibra en començar i en acabar (Configuració → Vibra en gravar)."],
                 "Davall del botó veus a qui s'enviarà la nota i, en acabar, l'avís «Enviada a…».",
             ]),
-            ("notes", "Les teues notes", "nota", [
+            ("notes", "Les teues notes", "seleccion", [
                 "En «Últimes notes» veus cada nota amb el seu estat: s'està transcrivint, enviada, sense xarxa o amb error. Toca-la per a veure el text complet.",
                 ["<strong>Sense xarxa:</strong> no cal fer res. L'app ho torna a provar sola quan torna la connexió.",
                  "<strong>Error:</strong> la nota explica què ha passat (per exemple, una contrasenya incorrecta) i té un botó per a tornar-ho a provar o revisar la configuració.",
-                 "Des d'una nota pots copiar el text, compartir-lo amb una altra app, reenviar-la o esborrar-la."],
+                 "Des d'una nota pots copiar el text, compartir-lo amb una altra app, reenviar-la o esborrar-la.",
+                 "<strong>Esborrar-ne diverses alhora:</strong> mantín premuda una nota per a començar a seleccionar, toca les altres que vulgues (o «Selecciona-les totes», dalt) i prem la paperera. S'esborren també les gravacions; els correus ja enviats no canvien. Per a eixir sense esborrar, prem la ✕ o arrere."],
                 "Amb <strong>«Revisa abans d'enviar»</strong> l'app t'ensenya el text abans d'enviar-lo perquè el corregisques.",
             ]),
             ("ajustos", "Altres ajustos", "configuracion", [
@@ -515,11 +517,12 @@ TEXTS = {
                  "While recording you see the time and the voice level. If you like, the phone vibrates when it starts and stops (Settings → Vibrate when recording)."],
                 "Below the button you see who the note will be sent to and, when it is done, the “Sent to…” notice.",
             ]),
-            ("notes", "Your notes", "nota", [
+            ("notes", "Your notes", "seleccion", [
                 "“Recent notes” shows each note with its status: transcribing, sent, offline or failed. Tap it to see the full text.",
                 ["<strong>Offline:</strong> nothing to do. The app tries again by itself when the connection is back.",
                  "<strong>Failed:</strong> the note explains what happened (for example, a wrong password) and has a button to retry or check the settings.",
-                 "From a note you can copy the text, share it with another app, send it again or delete it."],
+                 "From a note you can copy the text, share it with another app, send it again or delete it.",
+                 "<strong>Delete several at once:</strong> touch and hold a note to start selecting, tap the others you want (or “Select all”, at the top) and press the bin. Their recordings are deleted too; emails already sent are not affected. To leave without deleting, press ✕ or back."],
                 "With <strong>“Review before sending”</strong> the app shows you the text before it goes out so you can fix it.",
             ]),
             ("settings", "Other settings", "configuracion", [
