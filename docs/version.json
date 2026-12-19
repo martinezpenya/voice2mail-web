@@ -1,0 +1,12 @@
+{
+  "version": "0.4.0",
+  "build": 5,
+  "sha256": "e5fcb9bdfc6496aa2c091d79cceb675f7df09654c79b5c9646e30b09e5284924",
+  "size": 39154097,
+  "notes": {
+    "es": "Mejor transcripción en valenciano, modelo «Máxima calidad», tocar para grabar y descarga con la pantalla apagada.",
+    "ca": "Millor transcripció en valencià, model «Màxima qualitat», tocar per a gravar i descàrrega amb la pantalla apagada.",
+    "en": "Better Valencian transcription, “Best quality” model, tap to record and downloads with the screen off."
+  },
+  "url": "https://github.com/martinezpenya/voice2mail-web/releases/download/v0.4.0/voice2mail.apk"
+}

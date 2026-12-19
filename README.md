@@ -41,7 +41,7 @@ Primero la release y después la web: así `version.json` nunca apunta a un arch
 
 ## Antes de publicar
 
-- [ ] DNS: `CNAME voice2mail → martinezpenya.github.io`
-- [ ] GitHub: Pages desde `main` / `docs`, dominio `voice2mail.martinezpenya.es`, Enforce HTTPS
-- [ ] Primera release con `voice2mail.apk` y `RELEASE` en `build.py`
+- [x] DNS: `CNAME voice2mail → martinezpenya.github.io`
+- [x] GitHub: Pages desde `main` / `docs`, dominio `voice2mail.martinezpenya.es`, Enforce HTTPS
+- [x] Primera release con `voice2mail.apk` y `RELEASE` en `build.py`
 - [ ] Alias de correo `contacto@martinezpenya.es` (el mismo que GiraColchón)

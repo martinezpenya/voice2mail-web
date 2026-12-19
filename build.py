@@ -31,7 +31,17 @@ APK_URL = f"https://github.com/{REPO}/releases/latest/download/voice2mail.apk"
 # versiones nuevas y comprueba la SHA-256 del APK antes de instalarlo.
 # Al publicar una versión: crear la release vX.Y.Z con voice2mail.apk y actualizar esto.
 # None = aún no hay ninguna release: no se genera version.json.
-RELEASE = None
+RELEASE = {
+    "version": "0.4.0",
+    "build": 5,
+    "sha256": "e5fcb9bdfc6496aa2c091d79cceb675f7df09654c79b5c9646e30b09e5284924",
+    "size": 39154097,
+    "notes": {
+        "es": "Mejor transcripción en valenciano, modelo «Máxima calidad», tocar para grabar y descarga con la pantalla apagada.",
+        "ca": "Millor transcripció en valencià, model «Màxima qualitat», tocar per a gravar i descàrrega amb la pantalla apagada.",
+        "en": "Better Valencian transcription, “Best quality” model, tap to record and downloads with the screen off.",
+    },
+}
 YEAR = 2026
 
 CSS_VERSION = hashlib.sha256((ROOT / "src/style.css").read_bytes()).hexdigest()[:10]
@@ -147,7 +157,7 @@ TEXTS = {
                  ("Preciso · 377 MB", "muy buena calidad en castellano; en valenciano confunde algunas palabras. Recomendado."),
                  ("Máxima calidad · 1 GB", "el que mejor entiende el valenciano. Necesita un móvil con 6 GB de RAM o más.")],
                 "<strong>Con un servicio en internet.</strong> El audio se envía a OpenAI o a Groq con una clave tuya. Es más rápido y acierta más, y cuesta céntimos por hora de audio. Crea la clave en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a> o en <a href=\"https://console.groq.com/keys\">console.groq.com</a>, pégala en la app y pulsa «Probar la clave».",
-                "<strong>Idioma de la voz.</strong> «El de la app» usa el idioma en el que tienes la app; «Automático» lo detecta en cada nota. Si hablas en valenciano, elige <strong>Valencià</strong>: el modelo escribe a veces formas del catalán central y la app las cambia por las valencianas (<em>aquest → este</em>).",
+                "<strong>Idioma de la voz.</strong> «El de la app» usa el idioma en el que tienes la app; «Automático» lo detecta en cada nota. Si hablas en valenciano, elige <strong>Valencià</strong>: el modelo escribe a veces formas del catalán central y la app las cambia por las valencianas (<em>aquest → este</em>, <em>avui → hui</em>).",
             ]),
             ("grabar", "Grabar una nota", "grabando", [
                 ["<strong>Toca</strong> el botón: empieza a grabar y no hace falta mantenerlo. Vuelve a tocarlo para enviar, o pulsa «Cancelar».",
@@ -322,7 +332,7 @@ TEXTS = {
                  ("Precís · 377 MB", "molt bona qualitat en castellà; en valencià confon algunes paraules. Recomanat."),
                  ("Màxima qualitat · 1 GB", "el que millor entén el valencià. Necessita un mòbil amb 6 GB de RAM o més.")],
                 "<strong>Amb un servei en internet.</strong> L'àudio s'envia a OpenAI o a Groq amb una clau teua. És més ràpid i encerta més, i costa cèntims per hora d'àudio. Crea la clau en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a> o en <a href=\"https://console.groq.com/keys\">console.groq.com</a>, apega-la en l'app i prem «Prova la clau».",
-                "<strong>Idioma de la veu.</strong> «El de l'aplicació» usa l'idioma que tens en l'app; «Automàtic» el detecta en cada nota. Si parles en valencià, tria <strong>Valencià</strong>: el model escriu a vegades formes del català central i l'app les canvia per les valencianes (<em>aquest → este</em>).",
+                "<strong>Idioma de la veu.</strong> «El de l'aplicació» usa l'idioma que tens en l'app; «Automàtic» el detecta en cada nota. Si parles en valencià, tria <strong>Valencià</strong>: el model escriu a vegades formes del català central i l'app les canvia per les valencianes (<em>aquest → este</em>, <em>avui → hui</em>).",
             ]),
             ("gravar", "Gravar una nota", "grabando", [
                 ["<strong>Toca</strong> el botó: comença a gravar i no cal mantindre'l. Torna a tocar-lo per a enviar, o prem «Cancel·la».",
@@ -497,7 +507,7 @@ TEXTS = {
                  ("Accurate · 377 MB", "very good quality in Spanish; in Valencian it gets some words wrong. Recommended."),
                  ("Best quality · 1 GB", "the best at understanding Valencian. Needs a phone with 6 GB of RAM or more.")],
                 "<strong>With an online service.</strong> The audio is sent to OpenAI or Groq with your own key. It is faster and more accurate, and costs cents per hour of audio. Create the key at <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a> or <a href=\"https://console.groq.com/keys\">console.groq.com</a>, paste it in the app and tap “Test the key”.",
-                "<strong>Speech language.</strong> “Same as the app” uses the language the app is in; “Automatic” detects it for each note. If you speak Valencian, choose <strong>Valencià</strong>: the model sometimes writes Central Catalan forms and the app changes them to Valencian ones (<em>aquest → este</em>).",
+                "<strong>Speech language.</strong> “Same as the app” uses the language the app is in; “Automatic” detects it for each note. If you speak Valencian, choose <strong>Valencià</strong>: the model sometimes writes Central Catalan forms and the app changes them to Valencian ones (<em>aquest → este</em>, <em>avui → hui</em>).",
             ]),
             ("recording", "Recording a note", "grabando", [
                 ["<strong>Tap</strong> the button: recording starts and you don't need to hold it. Tap again to send, or press “Cancel”.",
