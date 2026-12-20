@@ -32,14 +32,14 @@ APK_URL = f"https://github.com/{REPO}/releases/latest/download/voice2mail.apk"
 # Al publicar una versión: crear la release vX.Y.Z con voice2mail.apk y actualizar esto.
 # None = aún no hay ninguna release: no se genera version.json.
 RELEASE = {
-    "version": "0.5.0",
-    "build": 6,
-    "sha256": "0189e6bb11cf941eb669f9243f3f2f6a5660bb53bbb514c8af47fa560ea107e5",
-    "size": 39161493,
+    "version": "0.6.0",
+    "build": 7,
+    "sha256": "54059d35e9cb8b954bc6b97525a4dda9f7b188acb7a81c656accdedaa38ad1ec",
+    "size": 39161465,
     "notes": {
-        "es": "Mantén pulsada una nota para seleccionar varias y borrarlas de una vez.",
-        "ca": "Mantín premuda una nota per a seleccionar-ne diverses i esborrar-les d'una vegada.",
-        "en": "Touch and hold a note to select several and delete them at once.",
+        "es": "Transcripción con OpenRouter (Whisper-1 o GPT-4o transcribe), y cada nota guarda el modelo que la transcribió.",
+        "ca": "Transcripció amb OpenRouter (Whisper-1 o GPT-4o transcribe), i cada nota guarda el model que la va transcriure.",
+        "en": "Transcription with OpenRouter (Whisper-1 or GPT-4o transcribe); each note saves the model that transcribed it.",
     },
 }
 YEAR = 2026
@@ -99,7 +99,7 @@ TEXTS = {
         "features": [
             ("mic", "Un toque y a hablar", "Toca para grabar y otra vez para enviar, o mantén pulsado. Para cancelar, desliza el dedo fuera del botón."),
             ("phone", "Transcripción en el móvil", "Whisper funciona dentro del teléfono: gratis, privado y sin conexión."),
-            ("cloud", "O con un servicio en internet", "Con tu propia clave de OpenAI o Groq: más rápido y preciso, por céntimos la hora."),
+            ("cloud", "O con un servicio en internet", "Con tu propia clave de OpenAI, Groq o OpenRouter: más rápido y preciso, por céntimos la hora."),
             ("mail", "Tu correo, tus destinatarios", "Envía con tu cuenta (Gmail, Outlook u otra) a una o varias direcciones, con el asunto que quieras."),
             ("retry", "Sin cobertura, sin problema", "Si no hay red, la nota espera y se envía sola en cuanto vuelve la conexión."),
             ("translate", "Castellano, valenciano e inglés", "La app y la transcripción, en los tres idiomas. Con tema claro y oscuro."),
@@ -109,7 +109,7 @@ TEXTS = {
         "engine_p": "Puedes cambiarlo cuando quieras en Configuración → Transcripción.",
         "engines": [
             ("phone", "En el móvil", ["Gratis y privado: el audio no sale del teléfono", "Funciona sin conexión", "Descarga única del modelo de voz, con Wi-Fi si quieres", "Tarda algo más que la duración del audio"]),
-            ("cloud", "Con un servicio en internet", ["Más rápido y acierta más palabras", "Necesita conexión", "Con tu clave de OpenAI o Groq (la creas tú)", "Coste por uso: céntimos por hora de audio"]),
+            ("cloud", "Con un servicio en internet", ["Más rápido y acierta más palabras", "Necesita conexión", "Con tu clave de OpenAI, Groq u OpenRouter (la creas tú)", "Coste por uso: céntimos por hora de audio"]),
         ],
         "engine_shot_alt": "Ajustes de transcripción con «En el móvil» elegido, el modelo Preciso descargándose y el idioma de la voz",
         "priv_kicker": "Privacidad",
@@ -156,8 +156,11 @@ TEXTS = {
                 [("Rápido · 162 MB", "unas cuatro veces más rápido, pero comete bastantes más errores."),
                  ("Preciso · 377 MB", "muy buena calidad en castellano; en valenciano confunde algunas palabras. Recomendado."),
                  ("Máxima calidad · 1 GB", "el que mejor entiende el valenciano. Necesita un móvil con 6 GB de RAM o más.")],
-                "<strong>Con un servicio en internet.</strong> El audio se envía a OpenAI o a Groq con una clave tuya. Es más rápido y acierta más, y cuesta céntimos por hora de audio. Crea la clave en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a> o en <a href=\"https://console.groq.com/keys\">console.groq.com</a>, pégala en la app y pulsa «Probar la clave».",
+                "<strong>Con un servicio en internet.</strong> El audio se envía a OpenAI, Groq u OpenRouter con una clave tuya. Con OpenRouter eliges el modelo: Whisper-1 o GPT-4o transcribe. Es más rápido y acierta más, y cuesta céntimos por hora de audio. Crea la clave en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>, <a href=\"https://console.groq.com/keys\">console.groq.com</a> o <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, pégala en la app y pulsa «Probar la clave».",
                 "<strong>Idioma de la voz.</strong> «El de la app» usa el idioma en el que tienes la app; «Automático» lo detecta en cada nota. Si hablas en valenciano, elige <strong>Valencià</strong>: el modelo escribe a veces formas del catalán central y la app las cambia por las valencianas (<em>aquest → este</em>, <em>avui → hui</em>).",
+            ]),
+            ("openrouter", "Elegir el modelo en OpenRouter", "openrouter", [
+                "Con OpenRouter eliges <strong>whisper-1</strong> o <strong>gpt-4o-transcribe</strong> (GPT-4o transcribe), y la app guarda en cada nota el modelo que la transcribió. Crea tu clave en <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, pégala en la app y pulsa «Probar la clave».",
             ]),
             ("grabar", "Grabar una nota", "grabando", [
                 ["<strong>Toca</strong> el botón: empieza a grabar y no hace falta mantenerlo. Vuelve a tocarlo para enviar, o pulsa «Cancelar».",
@@ -207,7 +210,7 @@ TEXTS = {
             ]),
             ("transcripcion", "Transcripción", [
                 "<strong>En el móvil:</strong> el audio se procesa dentro del teléfono y no se envía a ningún sitio. El modelo de voz se descarga una vez desde Hugging Face (huggingface.co), que recibe la dirección IP del móvil.",
-                "<strong>Con un servicio en internet:</strong> el audio de cada nota se envía a OpenAI o a Groq, según elijas, con tu propia clave. El tratamiento lo rigen sus políticas: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a> y <a href=\"https://groq.com/privacy-policy/\">Groq</a>.",
+                "<strong>Con un servicio en internet:</strong> el audio de cada nota se envía a OpenAI, Groq u OpenRouter, según elijas, con tu propia clave. El tratamiento lo rigen sus políticas: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> y <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
             ]),
             ("correo", "Envío por correo", [
                 "Las notas se envían desde tu cuenta de correo, a través del servidor SMTP que configuras, a las direcciones que tú eliges. Si activas «Adjuntar el audio», el correo lleva también la grabación. El tratamiento en tu proveedor de correo lo rige su propia política.",
@@ -275,7 +278,7 @@ TEXTS = {
         "features": [
             ("mic", "Un toc i a parlar", "Toca per a gravar i una altra vegada per a enviar, o mantín premut. Per a cancel·lar, llisca el dit fora del botó."),
             ("phone", "Transcripció en el mòbil", "Whisper funciona dins del telèfon: gratis, privat i sense connexió."),
-            ("cloud", "O amb un servei en internet", "Amb la teua clau d'OpenAI o Groq: més ràpid i precís, per cèntims l'hora."),
+            ("cloud", "O amb un servei en internet", "Amb la teua clau d'OpenAI, Groq o OpenRouter: més ràpid i precís, per cèntims l'hora."),
             ("mail", "El teu correu, els teus destinataris", "Envia amb el teu compte (Gmail, Outlook o un altre) a una o diverses adreces, amb l'assumpte que vulgues."),
             ("retry", "Sense cobertura, cap problema", "Si no hi ha xarxa, la nota espera i s'envia sola quan torna la connexió."),
             ("translate", "Valencià, castellà i anglés", "L'app i la transcripció, en els tres idiomes. Amb tema clar i fosc."),
@@ -285,7 +288,7 @@ TEXTS = {
         "engine_p": "Ho pots canviar quan vulgues en Configuració → Transcripció.",
         "engines": [
             ("phone", "En el mòbil", ["Gratis i privat: l'àudio no ix del telèfon", "Funciona sense connexió", "Descàrrega única del model de veu, amb Wi-Fi si vols", "Tarda una mica més que la durada de l'àudio"]),
-            ("cloud", "Amb un servei en internet", ["Més ràpid i encerta més paraules", "Necessita connexió", "Amb la teua clau d'OpenAI o Groq (la crees tu)", "Cost per ús: cèntims per hora d'àudio"]),
+            ("cloud", "Amb un servei en internet", ["Més ràpid i encerta més paraules", "Necessita connexió", "Amb la teua clau d'OpenAI, Groq o OpenRouter (la crees tu)", "Cost per ús: cèntims per hora d'àudio"]),
         ],
         "engine_shot_alt": "Ajustos de transcripció amb «En el mòbil» triat, el model Precís descarregant-se i l'idioma de la veu",
         "priv_kicker": "Privacitat",
@@ -332,8 +335,11 @@ TEXTS = {
                 [("Ràpid · 162 MB", "unes quatre vegades més ràpid, però comet bastants més errors."),
                  ("Precís · 377 MB", "molt bona qualitat en castellà; en valencià confon algunes paraules. Recomanat."),
                  ("Màxima qualitat · 1 GB", "el que millor entén el valencià. Necessita un mòbil amb 6 GB de RAM o més.")],
-                "<strong>Amb un servei en internet.</strong> L'àudio s'envia a OpenAI o a Groq amb una clau teua. És més ràpid i encerta més, i costa cèntims per hora d'àudio. Crea la clau en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a> o en <a href=\"https://console.groq.com/keys\">console.groq.com</a>, apega-la en l'app i prem «Prova la clau».",
+                "<strong>Amb un servei en internet.</strong> L'àudio s'envia a OpenAI, Groq o OpenRouter amb una clau teua. Amb OpenRouter tries el model: Whisper-1 o GPT-4o transcribe. És més ràpid i encerta més, i costa cèntims per hora d'àudio. Crea la clau en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>, <a href=\"https://console.groq.com/keys\">console.groq.com</a> o <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, apega-la en l'app i prem «Prova la clau».",
                 "<strong>Idioma de la veu.</strong> «El de l'aplicació» usa l'idioma que tens en l'app; «Automàtic» el detecta en cada nota. Si parles en valencià, tria <strong>Valencià</strong>: el model escriu a vegades formes del català central i l'app les canvia per les valencianes (<em>aquest → este</em>, <em>avui → hui</em>).",
+            ]),
+            ("openrouter", "Triar el model a OpenRouter", "openrouter", [
+                "Amb OpenRouter tries <strong>whisper-1</strong> o <strong>gpt-4o-transcribe</strong> (GPT-4o transcribe), i l'app guarda en cada nota el model que la va transcriure. Crea la teua clau a <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, apega-la en l'app i prem «Prova la clau».",
             ]),
             ("gravar", "Gravar una nota", "grabando", [
                 ["<strong>Toca</strong> el botó: comença a gravar i no cal mantindre'l. Torna a tocar-lo per a enviar, o prem «Cancel·la».",
@@ -383,7 +389,7 @@ TEXTS = {
             ]),
             ("transcripcio", "Transcripció", [
                 "<strong>En el mòbil:</strong> l'àudio es processa dins del telèfon i no s'envia enlloc. El model de veu es descarrega una vegada des de Hugging Face (huggingface.co), que rep l'adreça IP del mòbil.",
-                "<strong>Amb un servei en internet:</strong> l'àudio de cada nota s'envia a OpenAI o a Groq, segons tries, amb la teua clau. El tractament el regixen les seues polítiques: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a> i <a href=\"https://groq.com/privacy-policy/\">Groq</a>.",
+                "<strong>Amb un servei en internet:</strong> l'àudio de cada nota s'envia a OpenAI, Groq o OpenRouter, segons tries, amb la teua clau. El tractament el regixen les seues polítiques: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> i <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
             ]),
             ("correu", "Enviament per correu", [
                 "Les notes s'envien des del teu compte de correu, a través del servidor SMTP que configures, a les adreces que tu tries. Si actives «Adjunta l'àudio», el correu porta també la gravació. El tractament en el teu proveïdor de correu el regix la seua pròpia política.",
@@ -451,7 +457,7 @@ TEXTS = {
         "features": [
             ("mic", "One tap and talk", "Tap to record and again to send, or hold the button. To cancel, slide your finger off the button."),
             ("phone", "On-device transcription", "Whisper runs inside the phone: free, private and offline."),
-            ("cloud", "Or with an online service", "With your own OpenAI or Groq key: faster and more accurate, for cents an hour."),
+            ("cloud", "Or with an online service", "With your own OpenAI, Groq or OpenRouter key: faster and more accurate, for cents an hour."),
             ("mail", "Your email, your recipients", "Send with your own account (Gmail, Outlook or another) to one or more addresses, with the subject you like."),
             ("retry", "No signal, no problem", "Without a connection the note waits and is sent as soon as you are back online."),
             ("translate", "Spanish, Valencian and English", "The app and the transcription, in all three languages. With light and dark themes."),
@@ -461,7 +467,7 @@ TEXTS = {
         "engine_p": "You can change it at any time in Settings → Transcription.",
         "engines": [
             ("phone", "On the phone", ["Free and private: the audio never leaves the phone", "Works offline", "One-off download of the speech model, over Wi-Fi if you like", "Takes a little longer than the audio itself"]),
-            ("cloud", "With an online service", ["Faster and gets more words right", "Needs a connection", "With your own OpenAI or Groq key (you create it)", "Pay per use: cents per hour of audio"]),
+            ("cloud", "With an online service", ["Faster and gets more words right", "Needs a connection", "With your own OpenAI, Groq or OpenRouter key (you create it)", "Pay per use: cents per hour of audio"]),
         ],
         "engine_shot_alt": "Transcription settings with “On the phone” selected, the Accurate model downloading and the speech language",
         "priv_kicker": "Privacy",
@@ -508,8 +514,11 @@ TEXTS = {
                 [("Fast · 162 MB", "about four times faster, but makes quite a few more mistakes."),
                  ("Accurate · 377 MB", "very good quality in Spanish; in Valencian it gets some words wrong. Recommended."),
                  ("Best quality · 1 GB", "the best at understanding Valencian. Needs a phone with 6 GB of RAM or more.")],
-                "<strong>With an online service.</strong> The audio is sent to OpenAI or Groq with your own key. It is faster and more accurate, and costs cents per hour of audio. Create the key at <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a> or <a href=\"https://console.groq.com/keys\">console.groq.com</a>, paste it in the app and tap “Test the key”.",
+                "<strong>With an online service.</strong> The audio is sent to OpenAI, Groq or OpenRouter with your own key. With OpenRouter you choose the model: Whisper-1 or GPT-4o transcribe. It is faster and more accurate, and costs cents per hour of audio. Create the key at <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>, <a href=\"https://console.groq.com/keys\">console.groq.com</a> or <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, paste it in the app and tap “Test the key”.",
                 "<strong>Speech language.</strong> “Same as the app” uses the language the app is in; “Automatic” detects it for each note. If you speak Valencian, choose <strong>Valencià</strong>: the model sometimes writes Central Catalan forms and the app changes them to Valencian ones (<em>aquest → este</em>, <em>avui → hui</em>).",
+            ]),
+            ("openrouter", "Choosing the model in OpenRouter", "openrouter", [
+                "With OpenRouter you choose <strong>whisper-1</strong> or <strong>gpt-4o-transcribe</strong> (GPT-4o transcribe), and the app saves in each note the model that transcribed it. Create your key at <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, paste it in the app and tap “Test the key”.",
             ]),
             ("recording", "Recording a note", "grabando", [
                 ["<strong>Tap</strong> the button: recording starts and you don't need to hold it. Tap again to send, or press “Cancel”.",
@@ -559,7 +568,7 @@ TEXTS = {
             ]),
             ("transcription", "Transcription", [
                 "<strong>On the phone:</strong> the audio is processed inside the phone and sent nowhere. The speech model is downloaded once from Hugging Face (huggingface.co), which receives the phone's IP address.",
-                "<strong>With an online service:</strong> the audio of each note is sent to OpenAI or Groq, as you choose, with your own key. Their policies apply: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a> and <a href=\"https://groq.com/privacy-policy/\">Groq</a>.",
+                "<strong>With an online service:</strong> the audio of each note is sent to OpenAI, Groq or OpenRouter, as you choose, with your own key. Their policies apply: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> and <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
             ]),
             ("email", "Sending by email", [
                 "Notes are sent from your email account, through the SMTP server you set up, to the addresses you choose. If you turn on “Attach the audio”, the email also carries the recording. Your email provider's own policy applies there.",

@@ -1,12 +1,12 @@
 {
-  "version": "0.5.0",
-  "build": 6,
-  "sha256": "0189e6bb11cf941eb669f9243f3f2f6a5660bb53bbb514c8af47fa560ea107e5",
-  "size": 39161493,
+  "version": "0.6.0",
+  "build": 7,
+  "sha256": "54059d35e9cb8b954bc6b97525a4dda9f7b188acb7a81c656accdedaa38ad1ec",
+  "size": 39161465,
   "notes": {
-    "es": "Mantén pulsada una nota para seleccionar varias y borrarlas de una vez.",
-    "ca": "Mantín premuda una nota per a seleccionar-ne diverses i esborrar-les d'una vegada.",
-    "en": "Touch and hold a note to select several and delete them at once."
+    "es": "Transcripción con OpenRouter (Whisper-1 o GPT-4o transcribe), y cada nota guarda el modelo que la transcribió.",
+    "ca": "Transcripció amb OpenRouter (Whisper-1 o GPT-4o transcribe), i cada nota guarda el model que la va transcriure.",
+    "en": "Transcription with OpenRouter (Whisper-1 or GPT-4o transcribe); each note saves the model that transcribed it."
   },
-  "url": "https://github.com/martinezpenya/voice2mail-web/releases/download/v0.5.0/voice2mail.apk"
+  "url": "https://github.com/martinezpenya/voice2mail-web/releases/download/v0.6.0/voice2mail.apk"
 }

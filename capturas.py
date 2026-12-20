@@ -30,6 +30,7 @@ SHOTS = {
     "correo": ("5_cuenta_correo", 1468),
     "transcripcion": ("6_transcripcion", None),
     "movil": ("6b_transcripcion_movil", None),
+    "openrouter": ("6c_transcripcion_openrouter", None),
     "nota": ("3_nota_error", 1468),
     "seleccion": ("3c_seleccion", None),
     "configuracion": ("4_configuracion", None),
