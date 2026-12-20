@@ -32,14 +32,14 @@ APK_URL = f"https://github.com/{REPO}/releases/latest/download/voice2mail.apk"
 # Al publicar una versión: crear la release vX.Y.Z con voice2mail.apk y actualizar esto.
 # None = aún no hay ninguna release: no se genera version.json.
 RELEASE = {
-    "version": "0.6.2",
-    "build": 9,
-    "sha256": "51b6e8fa42ee2944d63512d62a9d0500743bdebfd90b57916509dc6e59d19f48",
-    "size": 39162489,
+    "version": "0.6.3",
+    "build": 10,
+    "sha256": "10789589737be4cbc7810f2615c1818344265306560c2e887ce3098851630a1c",
+    "size": 39162713,
     "notes": {
-        "es": "Transcripción con OpenRouter (Whisper-1 o GPT-4o transcribe). Cada nota guarda y muestra el modelo, y el asunto del correo admite {modelo} y {motor}.",
-        "ca": "Transcripció amb OpenRouter (Whisper-1 o GPT-4o transcribe). Cada nota guarda i mostra el model, i l'assumpte del correu admet {modelo} i {motor}.",
-        "en": "Transcription with OpenRouter (Whisper-1 or GPT-4o transcribe). Each note saves and shows the model, and the mail subject accepts {modelo} and {motor}.",
+        "es": "Corrige OpenRouter: ahora usa el modelo que elijas (Whisper-1 o GPT-4o transcribe), no siempre Whisper-1.",
+        "ca": "Corregeix OpenRouter: ara usa el model que tries (Whisper-1 o GPT-4o transcribe), no sempre Whisper-1.",
+        "en": "Fixes OpenRouter: it now uses the model you choose (Whisper-1 or GPT-4o transcribe), not always Whisper-1.",
     },
 }
 YEAR = 2026
