@@ -1,12 +1,12 @@
 {
-  "version": "0.6.0",
-  "build": 7,
-  "sha256": "54059d35e9cb8b954bc6b97525a4dda9f7b188acb7a81c656accdedaa38ad1ec",
-  "size": 39161465,
+  "version": "0.6.2",
+  "build": 9,
+  "sha256": "51b6e8fa42ee2944d63512d62a9d0500743bdebfd90b57916509dc6e59d19f48",
+  "size": 39162489,
   "notes": {
-    "es": "Transcripción con OpenRouter (Whisper-1 o GPT-4o transcribe), y cada nota guarda el modelo que la transcribió.",
-    "ca": "Transcripció amb OpenRouter (Whisper-1 o GPT-4o transcribe), i cada nota guarda el model que la va transcriure.",
-    "en": "Transcription with OpenRouter (Whisper-1 or GPT-4o transcribe); each note saves the model that transcribed it."
+    "es": "Transcripción con OpenRouter (Whisper-1 o GPT-4o transcribe). Cada nota guarda y muestra el modelo, y el asunto del correo admite {modelo} y {motor}.",
+    "ca": "Transcripció amb OpenRouter (Whisper-1 o GPT-4o transcribe). Cada nota guarda i mostra el model, i l'assumpte del correu admet {modelo} i {motor}.",
+    "en": "Transcription with OpenRouter (Whisper-1 or GPT-4o transcribe). Each note saves and shows the model, and the mail subject accepts {modelo} and {motor}."
   },
-  "url": "https://github.com/martinezpenya/voice2mail-web/releases/download/v0.6.0/voice2mail.apk"
+  "url": "https://github.com/martinezpenya/voice2mail-web/releases/download/v0.6.2/voice2mail.apk"
 }

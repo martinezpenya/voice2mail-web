@@ -32,14 +32,14 @@ APK_URL = f"https://github.com/{REPO}/releases/latest/download/voice2mail.apk"
 # Al publicar una versión: crear la release vX.Y.Z con voice2mail.apk y actualizar esto.
 # None = aún no hay ninguna release: no se genera version.json.
 RELEASE = {
-    "version": "0.6.0",
-    "build": 7,
-    "sha256": "54059d35e9cb8b954bc6b97525a4dda9f7b188acb7a81c656accdedaa38ad1ec",
-    "size": 39161465,
+    "version": "0.6.2",
+    "build": 9,
+    "sha256": "51b6e8fa42ee2944d63512d62a9d0500743bdebfd90b57916509dc6e59d19f48",
+    "size": 39162489,
     "notes": {
-        "es": "Transcripción con OpenRouter (Whisper-1 o GPT-4o transcribe), y cada nota guarda el modelo que la transcribió.",
-        "ca": "Transcripció amb OpenRouter (Whisper-1 o GPT-4o transcribe), i cada nota guarda el model que la va transcriure.",
-        "en": "Transcription with OpenRouter (Whisper-1 or GPT-4o transcribe); each note saves the model that transcribed it.",
+        "es": "Transcripción con OpenRouter (Whisper-1 o GPT-4o transcribe). Cada nota guarda y muestra el modelo, y el asunto del correo admite {modelo} y {motor}.",
+        "ca": "Transcripció amb OpenRouter (Whisper-1 o GPT-4o transcribe). Cada nota guarda i mostra el model, i l'assumpte del correu admet {modelo} i {motor}.",
+        "en": "Transcription with OpenRouter (Whisper-1 or GPT-4o transcribe). Each note saves and shows the model, and the mail subject accepts {modelo} and {motor}.",
     },
 }
 YEAR = 2026
@@ -177,7 +177,7 @@ TEXTS = {
                 "Con <strong>«Revisar antes de enviar»</strong> la app te enseña el texto antes de mandarlo para que lo corrijas.",
             ]),
             ("ajustes", "Otros ajustes", "configuracion", [
-                ["<strong>Asunto:</strong> puedes usar variables: {fecha}, {hora}, {duracion} e {inicio} (las primeras palabras de la nota).",
+                ["<strong>Asunto:</strong> puedes usar variables: {fecha}, {hora}, {duracion}, {inicio} (las primeras palabras de la nota), {modelo} (p. ej. whisper-1) y {motor} (proveedor y modelo, p. ej. OpenRouter · whisper-1).",
                  "<strong>Adjuntar el audio:</strong> el correo lleva también la grabación.",
                  "<strong>Conservar el audio:</strong> cuántos días se guarda la grabación en el móvil después de enviarla.",
                  "<strong>Idioma y tema:</strong> castellano, valenciano o inglés; claro, oscuro o según el sistema."],
@@ -356,7 +356,7 @@ TEXTS = {
                 "Amb <strong>«Revisa abans d'enviar»</strong> l'app t'ensenya el text abans d'enviar-lo perquè el corregisques.",
             ]),
             ("ajustos", "Altres ajustos", "configuracion", [
-                ["<strong>Assumpte:</strong> pots usar variables: {fecha}, {hora}, {duracion} i {inicio} (les primeres paraules de la nota).",
+                ["<strong>Assumpte:</strong> pots usar variables: {fecha}, {hora}, {duracion}, {inicio} (les primeres paraules de la nota), {modelo} (p. ex. whisper-1) i {motor} (proveïdor i model, p. ex. OpenRouter · whisper-1).",
                  "<strong>Adjunta l'àudio:</strong> el correu porta també la gravació.",
                  "<strong>Conserva l'àudio:</strong> quants dies es guarda la gravació en el mòbil després d'enviar-la.",
                  "<strong>Idioma i tema:</strong> valencià, castellà o anglés; clar, fosc o segons el sistema."],
@@ -535,7 +535,7 @@ TEXTS = {
                 "With <strong>“Review before sending”</strong> the app shows you the text before it goes out so you can fix it.",
             ]),
             ("settings", "Other settings", "configuracion", [
-                ["<strong>Subject:</strong> you can use variables: {date}, {time}, {duration} and {start} (the first words of the note).",
+                ["<strong>Subject:</strong> you can use variables: {date}, {time}, {duration}, {start} (the first words of the note), {model} (e.g. whisper-1) and {engine} (provider and model, e.g. OpenRouter · whisper-1).",
                  "<strong>Attach the audio:</strong> the email also carries the recording.",
                  "<strong>Keep the audio:</strong> how many days the recording stays on the phone after sending.",
                  "<strong>Language and theme:</strong> Spanish, Valencian or English; light, dark or system."],
