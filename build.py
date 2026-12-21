@@ -32,14 +32,14 @@ APK_URL = f"https://github.com/{REPO}/releases/latest/download/voice2mail.apk"
 # Al publicar una versión: crear la release vX.Y.Z con voice2mail.apk y actualizar esto.
 # None = aún no hay ninguna release: no se genera version.json.
 RELEASE = {
-    "version": "0.6.4",
-    "build": 11,
-    "sha256": "4850bdbc6f3a5bacb96c49d7b2afbc5bc576a3566b0462ec8ef1e9e7a4b4fd3a",
-    "size": 39163725,
+    "version": "0.7.0",
+    "build": 12,
+    "sha256": "f8ff4073e08822172a813c35e6d85f7c04dff6512b0e774ca65d13021c463ae9",
+    "size": 39229893,
     "notes": {
-        "es": "Sin saldo en OpenAI u OpenRouter ya no aparece como «Sin conexión»; se muestra el motivo real.",
-        "ca": "Sense saldo a OpenAI o OpenRouter ja no apareix com a «Sense connexió»; es mostra el motiu real.",
-        "en": "Insufficient credit at OpenAI or OpenRouter is no longer shown as “No connection”; the real reason is shown.",
+        "es": "Resumen con IA en el asunto ({resumen}) y «Palabras del inicio» de 3 a 7. Sin saldo ya no aparece como «Sin conexión».",
+        "ca": "Resum amb IA a l'assumpte ({resumen}) i «Paraules de l'inici» de 3 a 7. Sense saldo ja no apareix com a «Sense connexió».",
+        "en": "AI summary in the subject ({resumen}) and “Opening words” from 3 to 7. Insufficient credit is no longer shown as “No connection”.",
     },
 }
 YEAR = 2026
@@ -177,7 +177,7 @@ TEXTS = {
                 "Con <strong>«Revisar antes de enviar»</strong> la app te enseña el texto antes de mandarlo para que lo corrijas.",
             ]),
             ("ajustes", "Otros ajustes", "configuracion", [
-                ["<strong>Asunto:</strong> puedes usar variables: {fecha}, {hora}, {duracion}, {inicio} (las primeras palabras de la nota), {modelo} (p. ej. whisper-1) y {motor} (proveedor y modelo, p. ej. OpenRouter · whisper-1).",
+                ["<strong>Asunto:</strong> puedes usar variables: {fecha}, {hora}, {duracion}, {inicio} (las primeras palabras de la nota), {resumen} (un resumen de la nota con IA, o las primeras palabras si no lo activas), {modelo} (p. ej. whisper-1) y {motor} (proveedor y modelo, p. ej. OpenRouter · whisper-1). En «Palabras del inicio» eliges entre 3 y 7 palabras. El resumen con IA solo está disponible con transcripción por internet; usa un modelo barato de tu mismo proveedor y tu misma clave.",
                  "<strong>Adjuntar el audio:</strong> el correo lleva también la grabación.",
                  "<strong>Conservar el audio:</strong> cuántos días se guarda la grabación en el móvil después de enviarla.",
                  "<strong>Idioma y tema:</strong> castellano, valenciano o inglés; claro, oscuro o según el sistema."],
@@ -210,7 +210,7 @@ TEXTS = {
             ]),
             ("transcripcion", "Transcripción", [
                 "<strong>En el móvil:</strong> el audio se procesa dentro del teléfono y no se envía a ningún sitio. El modelo de voz se descarga una vez desde Hugging Face (huggingface.co), que recibe la dirección IP del móvil.",
-                "<strong>Con un servicio en internet:</strong> el audio de cada nota se envía a OpenAI, Groq u OpenRouter, según elijas, con tu propia clave. El tratamiento lo rigen sus políticas: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> y <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
+                "<strong>Con un servicio en internet:</strong> el audio de cada nota se envía a OpenAI, Groq u OpenRouter, según elijas, con tu propia clave. Si activas el resumen con IA, el texto transcrito también se envía a ese mismo proveedor. El tratamiento lo rigen sus políticas: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> y <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
             ]),
             ("correo", "Envío por correo", [
                 "Las notas se envían desde tu cuenta de correo, a través del servidor SMTP que configuras, a las direcciones que tú eliges. Si activas «Adjuntar el audio», el correo lleva también la grabación. El tratamiento en tu proveedor de correo lo rige su propia política.",
@@ -356,7 +356,7 @@ TEXTS = {
                 "Amb <strong>«Revisa abans d'enviar»</strong> l'app t'ensenya el text abans d'enviar-lo perquè el corregisques.",
             ]),
             ("ajustos", "Altres ajustos", "configuracion", [
-                ["<strong>Assumpte:</strong> pots usar variables: {fecha}, {hora}, {duracion}, {inicio} (les primeres paraules de la nota), {modelo} (p. ex. whisper-1) i {motor} (proveïdor i model, p. ex. OpenRouter · whisper-1).",
+                ["<strong>Assumpte:</strong> pots usar variables: {fecha}, {hora}, {duracion}, {inicio} (les primeres paraules de la nota), {resumen} (un resum de la nota amb IA, o les primeres paraules si no l'actives), {modelo} (p. ex. whisper-1) i {motor} (proveïdor i model, p. ex. OpenRouter · whisper-1). A «Paraules de l'inici» tries entre 3 i 7 paraules. El resum amb IA només està disponible amb transcripció per internet; usa un model barat del mateix proveïdor i la mateixa clau.",
                  "<strong>Adjunta l'àudio:</strong> el correu porta també la gravació.",
                  "<strong>Conserva l'àudio:</strong> quants dies es guarda la gravació en el mòbil després d'enviar-la.",
                  "<strong>Idioma i tema:</strong> valencià, castellà o anglés; clar, fosc o segons el sistema."],
@@ -389,7 +389,7 @@ TEXTS = {
             ]),
             ("transcripcio", "Transcripció", [
                 "<strong>En el mòbil:</strong> l'àudio es processa dins del telèfon i no s'envia enlloc. El model de veu es descarrega una vegada des de Hugging Face (huggingface.co), que rep l'adreça IP del mòbil.",
-                "<strong>Amb un servei en internet:</strong> l'àudio de cada nota s'envia a OpenAI, Groq o OpenRouter, segons tries, amb la teua clau. El tractament el regixen les seues polítiques: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> i <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
+                "<strong>Amb un servei en internet:</strong> l'àudio de cada nota s'envia a OpenAI, Groq o OpenRouter, segons tries, amb la teua clau. Si actives el resum amb IA, el text transcrit també s'envia al mateix proveïdor. El tractament el regixen les seues polítiques: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> i <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
             ]),
             ("correu", "Enviament per correu", [
                 "Les notes s'envien des del teu compte de correu, a través del servidor SMTP que configures, a les adreces que tu tries. Si actives «Adjunta l'àudio», el correu porta també la gravació. El tractament en el teu proveïdor de correu el regix la seua pròpia política.",
@@ -535,7 +535,7 @@ TEXTS = {
                 "With <strong>“Review before sending”</strong> the app shows you the text before it goes out so you can fix it.",
             ]),
             ("settings", "Other settings", "configuracion", [
-                ["<strong>Subject:</strong> you can use variables: {date}, {time}, {duration}, {start} (the first words of the note), {model} (e.g. whisper-1) and {engine} (provider and model, e.g. OpenRouter · whisper-1).",
+                ["<strong>Subject:</strong> you can use variables: {date}, {time}, {duration}, {start} (the first words of the note), {resumen} (an AI summary of the note, or the first words if you turn it off), {model} (e.g. whisper-1) and {engine} (provider and model, e.g. OpenRouter · whisper-1). Under “Opening words” you choose between 3 and 7 words. The AI summary is only available with online transcription; it uses a cheap model from the same provider and your same key.",
                  "<strong>Attach the audio:</strong> the email also carries the recording.",
                  "<strong>Keep the audio:</strong> how many days the recording stays on the phone after sending.",
                  "<strong>Language and theme:</strong> Spanish, Valencian or English; light, dark or system."],
@@ -568,7 +568,7 @@ TEXTS = {
             ]),
             ("transcription", "Transcription", [
                 "<strong>On the phone:</strong> the audio is processed inside the phone and sent nowhere. The speech model is downloaded once from Hugging Face (huggingface.co), which receives the phone's IP address.",
-                "<strong>With an online service:</strong> the audio of each note is sent to OpenAI, Groq or OpenRouter, as you choose, with your own key. Their policies apply: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> and <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
+                "<strong>With an online service:</strong> the audio of each note is sent to OpenAI, Groq or OpenRouter, as you choose, with your own key. If you turn on the AI summary, the transcribed text is also sent to that same provider. Their policies apply: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> and <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
             ]),
             ("email", "Sending by email", [
                 "Notes are sent from your email account, through the SMTP server you set up, to the addresses you choose. If you turn on “Attach the audio”, the email also carries the recording. Your email provider's own policy applies there.",
