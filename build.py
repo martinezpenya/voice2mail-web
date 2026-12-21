@@ -32,14 +32,14 @@ APK_URL = f"https://github.com/{REPO}/releases/latest/download/voice2mail.apk"
 # Al publicar una versión: crear la release vX.Y.Z con voice2mail.apk y actualizar esto.
 # None = aún no hay ninguna release: no se genera version.json.
 RELEASE = {
-    "version": "0.6.3",
-    "build": 10,
-    "sha256": "10789589737be4cbc7810f2615c1818344265306560c2e887ce3098851630a1c",
-    "size": 39162713,
+    "version": "0.6.4",
+    "build": 11,
+    "sha256": "4850bdbc6f3a5bacb96c49d7b2afbc5bc576a3566b0462ec8ef1e9e7a4b4fd3a",
+    "size": 39163725,
     "notes": {
-        "es": "Corrige OpenRouter: ahora usa el modelo que elijas (Whisper-1 o GPT-4o transcribe), no siempre Whisper-1.",
-        "ca": "Corregeix OpenRouter: ara usa el model que tries (Whisper-1 o GPT-4o transcribe), no sempre Whisper-1.",
-        "en": "Fixes OpenRouter: it now uses the model you choose (Whisper-1 or GPT-4o transcribe), not always Whisper-1.",
+        "es": "Sin saldo en OpenAI u OpenRouter ya no aparece como «Sin conexión»; se muestra el motivo real.",
+        "ca": "Sense saldo a OpenAI o OpenRouter ja no apareix com a «Sense connexió»; es mostra el motiu real.",
+        "en": "Insufficient credit at OpenAI or OpenRouter is no longer shown as “No connection”; the real reason is shown.",
     },
 }
 YEAR = 2026
