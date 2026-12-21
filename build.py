@@ -32,14 +32,14 @@ APK_URL = f"https://github.com/{REPO}/releases/latest/download/voice2mail.apk"
 # Al publicar una versión: crear la release vX.Y.Z con voice2mail.apk y actualizar esto.
 # None = aún no hay ninguna release: no se genera version.json.
 RELEASE = {
-    "version": "0.7.0",
-    "build": 12,
-    "sha256": "f8ff4073e08822172a813c35e6d85f7c04dff6512b0e774ca65d13021c463ae9",
-    "size": 39229893,
+    "version": "0.7.1",
+    "build": 13,
+    "sha256": "49086f9df7aeda0f7818fa34b73b3ee111a2ead2fe525cb2a137522f0f6b0cca",
+    "size": 39229437,
     "notes": {
-        "es": "Resumen con IA en el asunto ({resumen}) y «Palabras del inicio» de 3 a 7. Sin saldo ya no aparece como «Sin conexión».",
-        "ca": "Resum amb IA a l'assumpte ({resumen}) i «Paraules de l'inici» de 3 a 7. Sense saldo ja no apareix com a «Sense connexió».",
-        "en": "AI summary in the subject ({resumen}) and “Opening words” from 3 to 7. Insufficient credit is no longer shown as “No connection”.",
+        "es": "«Palabras del inicio» escribe el número de palabras (de 3 a 15) y el resumen con IA lo respeta.",
+        "ca": "«Paraules de l'inici» escriu el nombre de paraules (de 3 a 15) i el resum amb IA el respecta.",
+        "en": "“Opening words” takes the number of words (3 to 15) and the AI summary respects it.",
     },
 }
 YEAR = 2026
@@ -177,7 +177,7 @@ TEXTS = {
                 "Con <strong>«Revisar antes de enviar»</strong> la app te enseña el texto antes de mandarlo para que lo corrijas.",
             ]),
             ("ajustes", "Otros ajustes", "configuracion", [
-                ["<strong>Asunto:</strong> puedes usar variables: {fecha}, {hora}, {duracion}, {inicio} (las primeras palabras de la nota), {resumen} (un resumen de la nota con IA, o las primeras palabras si no lo activas), {modelo} (p. ej. whisper-1) y {motor} (proveedor y modelo, p. ej. OpenRouter · whisper-1). En «Palabras del inicio» eliges entre 3 y 7 palabras. El resumen con IA solo está disponible con transcripción por internet; usa un modelo barato de tu mismo proveedor y tu misma clave.",
+                ["<strong>Asunto:</strong> puedes usar variables: {fecha}, {hora}, {duracion}, {inicio} (las primeras palabras de la nota), {resumen} (un resumen de la nota con IA, o las primeras palabras si no lo activas), {modelo} (p. ej. whisper-1) y {motor} (proveedor y modelo, p. ej. OpenRouter · whisper-1). En «Palabras del inicio» eliges entre 3 y 15 palabras. El resumen con IA busca las palabras importantes (qué, quién y cuándo) y evita conectores y artículos. El resumen con IA solo está disponible con transcripción por internet; usa un modelo barato de tu mismo proveedor y tu misma clave.",
                  "<strong>Adjuntar el audio:</strong> el correo lleva también la grabación.",
                  "<strong>Conservar el audio:</strong> cuántos días se guarda la grabación en el móvil después de enviarla.",
                  "<strong>Idioma y tema:</strong> castellano, valenciano o inglés; claro, oscuro o según el sistema."],
