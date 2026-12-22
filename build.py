@@ -32,14 +32,14 @@ APK_URL = f"https://github.com/{REPO}/releases/latest/download/voice2mail.apk"
 # Al publicar una versión: crear la release vX.Y.Z con voice2mail.apk y actualizar esto.
 # None = aún no hay ninguna release: no se genera version.json.
 RELEASE = {
-    "version": "0.7.1",
-    "build": 13,
-    "sha256": "49086f9df7aeda0f7818fa34b73b3ee111a2ead2fe525cb2a137522f0f6b0cca",
-    "size": 39229437,
+    "version": "0.7.2",
+    "build": 14,
+    "sha256": "4c9a83624236dea019fd7a8ac36a14fa6082fe450c7bcbfefd33551fe80cf0d2",
+    "size": 39237073,
     "notes": {
-        "es": "«Palabras del inicio» escribe el número de palabras (de 3 a 15) y el resumen con IA lo respeta.",
-        "ca": "«Paraules de l'inici» escriu el nombre de paraules (de 3 a 15) i el resum amb IA el respecta.",
-        "en": "“Opening words” takes the number of words (3 to 15) and the AI summary respects it.",
+        "es": "La app te pide permiso antes de enviar tu voz a un servicio de internet: ábrela y acéptalo una vez para seguir grabando. Modelos nuevos en OpenRouter.",
+        "ca": "L'app et demana permís abans d'enviar la teua veu a un servei d'internet: obri-la i accepta-ho una vegada per a continuar gravant. Models nous en OpenRouter.",
+        "en": "The app asks for your permission before sending your voice to an online service: open it and agree once to keep recording. New models in OpenRouter.",
     },
 }
 YEAR = 2026
@@ -113,8 +113,8 @@ TEXTS = {
         ],
         "engine_shot_alt": "Ajustes de transcripción con «En el móvil» elegido, el modelo Preciso descargándose y el idioma de la voz",
         "priv_kicker": "Privacidad",
-        "priv_h2": "Tus notas van a tu correo y a ningún sitio más",
-        "priv_p": "Voice2Mail no tiene cuentas ni servidores propios. Las notas se guardan en tu móvil y se envían con tu cuenta de correo.",
+        "priv_h2": "Tú decides por dónde pasan tus notas",
+        "priv_p": "Voice2Mail no tiene cuentas ni servidores propios. Las notas se guardan en tu móvil y se envían con tu cuenta de correo. Solo si eliges transcribir por internet, la voz se envía también al servicio que tú indiques.",
         "priv_link": "Lee la política de privacidad",
         "priv_checks": [
             ("lock", "Sin cuentas, sin analíticas y sin anuncios"),
@@ -156,11 +156,11 @@ TEXTS = {
                 [("Rápido · 162 MB", "unas cuatro veces más rápido, pero comete bastantes más errores."),
                  ("Preciso · 377 MB", "muy buena calidad en castellano; en valenciano confunde algunas palabras. Recomendado."),
                  ("Máxima calidad · 1 GB", "el que mejor entiende el valenciano. Necesita un móvil con 6 GB de RAM o más.")],
-                "<strong>Con un servicio en internet.</strong> El audio se envía a OpenAI, Groq u OpenRouter con una clave tuya. Con OpenRouter eliges el modelo: Whisper-1 o GPT-4o transcribe. Es más rápido y acierta más, y cuesta céntimos por hora de audio. Crea la clave en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>, <a href=\"https://console.groq.com/keys\">console.groq.com</a> o <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, pégala en la app y pulsa «Probar la clave».",
+                "<strong>Con un servicio en internet.</strong> El audio se envía a OpenAI, Groq u OpenRouter con una clave tuya. Con OpenRouter eliges el modelo: GPT Transcribe o Whisper large v3 turbo. Es más rápido y acierta más, y cuesta céntimos por hora de audio. Crea la clave en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>, <a href=\"https://console.groq.com/keys\">console.groq.com</a> o <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, pégala en la app y pulsa «Probar la clave».",
                 "<strong>Idioma de la voz.</strong> «El de la app» usa el idioma en el que tienes la app; «Automático» lo detecta en cada nota. Si hablas en valenciano, elige <strong>Valencià</strong>: el modelo escribe a veces formas del catalán central y la app las cambia por las valencianas (<em>aquest → este</em>, <em>avui → hui</em>).",
             ]),
             ("openrouter", "Elegir el modelo en OpenRouter", "openrouter", [
-                "Con OpenRouter eliges <strong>whisper-1</strong> o <strong>gpt-4o-transcribe</strong> (GPT-4o transcribe), y la app guarda en cada nota el modelo que la transcribió. Crea tu clave en <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, pégala en la app y pulsa «Probar la clave».",
+                "Con OpenRouter eliges <strong>gpt-transcribe</strong> (más preciso) o <strong>whisper-large-v3-turbo</strong> (más barato), y la app guarda en cada nota el modelo que la transcribió. Crea tu clave en <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, pégala en la app y pulsa «Probar la clave».",
             ]),
             ("grabar", "Grabar una nota", "grabando", [
                 ["<strong>Toca</strong> el botón: empieza a grabar y no hace falta mantenerlo. Vuelve a tocarlo para enviar, o pulsa «Cancelar».",
@@ -177,7 +177,7 @@ TEXTS = {
                 "Con <strong>«Revisar antes de enviar»</strong> la app te enseña el texto antes de mandarlo para que lo corrijas.",
             ]),
             ("ajustes", "Otros ajustes", "configuracion", [
-                ["<strong>Asunto:</strong> puedes usar variables: {fecha}, {hora}, {duracion}, {inicio} (las primeras palabras de la nota), {resumen} (un resumen de la nota con IA, o las primeras palabras si no lo activas), {modelo} (p. ej. whisper-1) y {motor} (proveedor y modelo, p. ej. OpenRouter · whisper-1). En «Palabras del inicio» eliges entre 3 y 15 palabras. El resumen con IA busca las palabras importantes (qué, quién y cuándo) y evita conectores y artículos. El resumen con IA solo está disponible con transcripción por internet; usa un modelo barato de tu mismo proveedor y tu misma clave.",
+                ["<strong>Asunto:</strong> puedes usar variables: {fecha}, {hora}, {duracion}, {inicio} (las primeras palabras de la nota), {resumen} (un resumen de la nota con IA, o las primeras palabras si no lo activas), {modelo} (p. ej. gpt-transcribe) y {motor} (proveedor y modelo, p. ej. OpenRouter · gpt-transcribe). En «Palabras del inicio» eliges entre 3 y 15 palabras. El resumen con IA busca las palabras importantes (qué, quién y cuándo) y evita conectores y artículos. El resumen con IA solo está disponible con transcripción por internet; usa un modelo barato de tu mismo proveedor y tu misma clave.",
                  "<strong>Adjuntar el audio:</strong> el correo lleva también la grabación.",
                  "<strong>Conservar el audio:</strong> cuántos días se guarda la grabación en el móvil después de enviarla.",
                  "<strong>Idioma y tema:</strong> castellano, valenciano o inglés; claro, oscuro o según el sistema."],
@@ -197,8 +197,8 @@ TEXTS = {
         "privacy_title": "Política de privacidad · Voice2Mail",
         "privacy_desc": "Política de privacidad de Voice2Mail: sin cuentas ni servidores propios; las notas se guardan en tu móvil y se envían con tu correo.",
         "privacy_h1": "Política de privacidad",
-        "updated": "Última actualización: 19 de diciembre de 2026",
-        "summary": "<strong>En resumen:</strong> Voice2Mail no tiene cuentas ni servidores propios y no recoge datos para su autor. Tus notas se guardan en tu móvil y se envían con tu cuenta de correo a las direcciones que elijas.",
+        "updated": "Última actualización: 22 de diciembre de 2026",
+        "summary": "<strong>En resumen:</strong> Voice2Mail no tiene cuentas ni servidores propios y no recoge datos para su autor. Tus notas se guardan en tu móvil y se envían con tu cuenta de correo a las direcciones que elijas. La voz solo se envía a un servicio de transcripción si tú lo eliges y lo aceptas.",
         "legal": [
             ("responsable", "Responsable", [
                 "David Martínez Peña, desarrollador de la app. Contacto: {mail}.",
@@ -210,18 +210,19 @@ TEXTS = {
             ]),
             ("transcripcion", "Transcripción", [
                 "<strong>En el móvil:</strong> el audio se procesa dentro del teléfono y no se envía a ningún sitio. El modelo de voz se descarga una vez desde Hugging Face (huggingface.co), que recibe la dirección IP del móvil.",
-                "<strong>Con un servicio en internet:</strong> el audio de cada nota se envía a OpenAI, Groq u OpenRouter, según elijas, con tu propia clave. Si activas el resumen con IA, el texto transcrito también se envía a ese mismo proveedor. El tratamiento lo rigen sus políticas: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> y <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
+                "<strong>Con un servicio en internet:</strong> el audio de cada nota se envía a OpenAI, Groq u OpenRouter, según elijas, con tu propia clave. La app te pide permiso antes. OpenRouter lo reenvía a la empresa que ejecuta el modelo. Si activas el resumen con IA, el texto transcrito también se envía a ese mismo proveedor. El tratamiento lo rigen sus políticas: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> y <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
             ]),
             ("correo", "Envío por correo", [
                 "Las notas se envían desde tu cuenta de correo, a través del servidor SMTP que configuras, a las direcciones que tú eliges. Si activas «Adjuntar el audio», el correo lleva también la grabación. El tratamiento en tu proveedor de correo lo rige su propia política.",
             ]),
             ("actualizaciones", "Actualizaciones", [
-                "La app descarga como mucho cada 12 horas un archivo público ({domain}/version.json) para saber si hay una versión nueva, y el APK desde GitHub si decides instalarla. Estas peticiones no incluyen ningún dato tuyo; como en cualquier conexión, el servidor recibe la dirección IP.",
+                "Solo en la versión que se descarga de esta web (en Google Play las actualizaciones las gestiona la tienda): la app descarga como mucho cada 12 horas un archivo público ({domain}/version.json) para saber si hay una versión nueva, y el APK desde GitHub si decides instalarla. Estas peticiones no incluyen ningún dato tuyo; como en cualquier conexión, el servidor recibe la dirección IP.",
             ]),
             ("permisos", "Permisos", [
                 ["<strong>Micrófono:</strong> para grabar las notas, solo mientras grabas.",
                  "<strong>Internet y estado de la red:</strong> para enviar los correos, transcribir por internet, descargar el modelo y saber si hay Wi-Fi.",
-                 "<strong>Instalar aplicaciones:</strong> solo para instalar las actualizaciones de la propia app.",
+                 "<strong>Instalar aplicaciones:</strong> solo en la versión de esta web, para instalar las actualizaciones de la propia app.",
+                 "<strong>Notificaciones y servicio en primer plano:</strong> para mostrar el progreso mientras se descarga el modelo de voz.",
                  "<strong>Ejecución en segundo plano:</strong> para reintentar los envíos pendientes cuando vuelve la conexión."],
             ]),
             ("derechos", "Tus derechos", [
@@ -292,8 +293,8 @@ TEXTS = {
         ],
         "engine_shot_alt": "Ajustos de transcripció amb «En el mòbil» triat, el model Precís descarregant-se i l'idioma de la veu",
         "priv_kicker": "Privacitat",
-        "priv_h2": "Les teues notes van al teu correu i enlloc més",
-        "priv_p": "Voice2Mail no té comptes ni servidors propis. Les notes es guarden en el teu mòbil i s'envien amb el teu compte de correu.",
+        "priv_h2": "Tu decidixes per on passen les teues notes",
+        "priv_p": "Voice2Mail no té comptes ni servidors propis. Les notes es guarden en el teu mòbil i s'envien amb el teu compte de correu. Només si tries transcriure per internet, la veu s'envia també al servei que tu indiques.",
         "priv_link": "Llig la política de privacitat",
         "priv_checks": [
             ("lock", "Sense comptes, sense analítiques i sense anuncis"),
@@ -335,11 +336,11 @@ TEXTS = {
                 [("Ràpid · 162 MB", "unes quatre vegades més ràpid, però comet bastants més errors."),
                  ("Precís · 377 MB", "molt bona qualitat en castellà; en valencià confon algunes paraules. Recomanat."),
                  ("Màxima qualitat · 1 GB", "el que millor entén el valencià. Necessita un mòbil amb 6 GB de RAM o més.")],
-                "<strong>Amb un servei en internet.</strong> L'àudio s'envia a OpenAI, Groq o OpenRouter amb una clau teua. Amb OpenRouter tries el model: Whisper-1 o GPT-4o transcribe. És més ràpid i encerta més, i costa cèntims per hora d'àudio. Crea la clau en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>, <a href=\"https://console.groq.com/keys\">console.groq.com</a> o <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, apega-la en l'app i prem «Prova la clau».",
+                "<strong>Amb un servei en internet.</strong> L'àudio s'envia a OpenAI, Groq o OpenRouter amb una clau teua. Amb OpenRouter tries el model: GPT Transcribe o Whisper large v3 turbo. És més ràpid i encerta més, i costa cèntims per hora d'àudio. Crea la clau en <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>, <a href=\"https://console.groq.com/keys\">console.groq.com</a> o <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, apega-la en l'app i prem «Prova la clau».",
                 "<strong>Idioma de la veu.</strong> «El de l'aplicació» usa l'idioma que tens en l'app; «Automàtic» el detecta en cada nota. Si parles en valencià, tria <strong>Valencià</strong>: el model escriu a vegades formes del català central i l'app les canvia per les valencianes (<em>aquest → este</em>, <em>avui → hui</em>).",
             ]),
             ("openrouter", "Triar el model a OpenRouter", "openrouter", [
-                "Amb OpenRouter tries <strong>whisper-1</strong> o <strong>gpt-4o-transcribe</strong> (GPT-4o transcribe), i l'app guarda en cada nota el model que la va transcriure. Crea la teua clau a <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, apega-la en l'app i prem «Prova la clau».",
+                "Amb OpenRouter tries <strong>gpt-transcribe</strong> (más preciso) o <strong>whisper-large-v3-turbo</strong> (más barato), i l'app guarda en cada nota el model que la va transcriure. Crea la teua clau a <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, apega-la en l'app i prem «Prova la clau».",
             ]),
             ("gravar", "Gravar una nota", "grabando", [
                 ["<strong>Toca</strong> el botó: comença a gravar i no cal mantindre'l. Torna a tocar-lo per a enviar, o prem «Cancel·la».",
@@ -356,7 +357,7 @@ TEXTS = {
                 "Amb <strong>«Revisa abans d'enviar»</strong> l'app t'ensenya el text abans d'enviar-lo perquè el corregisques.",
             ]),
             ("ajustos", "Altres ajustos", "configuracion", [
-                ["<strong>Assumpte:</strong> pots usar variables: {fecha}, {hora}, {duracion}, {inicio} (les primeres paraules de la nota), {resumen} (un resum de la nota amb IA, o les primeres paraules si no l'actives), {modelo} (p. ex. whisper-1) i {motor} (proveïdor i model, p. ex. OpenRouter · whisper-1). A «Paraules de l'inici» tries entre 3 i 7 paraules. El resum amb IA només està disponible amb transcripció per internet; usa un model barat del mateix proveïdor i la mateixa clau.",
+                ["<strong>Assumpte:</strong> pots usar variables: {fecha}, {hora}, {duracion}, {inicio} (les primeres paraules de la nota), {resumen} (un resum de la nota amb IA, o les primeres paraules si no l'actives), {modelo} (p. ex. gpt-transcribe) i {motor} (proveïdor i model, p. ex. OpenRouter · gpt-transcribe). A «Paraules de l'inici» tries entre 3 i 15 paraules. El resum amb IA només està disponible amb transcripció per internet; usa un model barat del mateix proveïdor i la mateixa clau.",
                  "<strong>Adjunta l'àudio:</strong> el correu porta també la gravació.",
                  "<strong>Conserva l'àudio:</strong> quants dies es guarda la gravació en el mòbil després d'enviar-la.",
                  "<strong>Idioma i tema:</strong> valencià, castellà o anglés; clar, fosc o segons el sistema."],
@@ -376,8 +377,8 @@ TEXTS = {
         "privacy_title": "Política de privacitat · Voice2Mail",
         "privacy_desc": "Política de privacitat de Voice2Mail: sense comptes ni servidors propis; les notes es guarden en el teu mòbil i s'envien amb el teu correu.",
         "privacy_h1": "Política de privacitat",
-        "updated": "Última actualització: 19 de desembre de 2026",
-        "summary": "<strong>En resum:</strong> Voice2Mail no té comptes ni servidors propis i no arreplega dades per al seu autor. Les teues notes es guarden en el teu mòbil i s'envien amb el teu compte de correu a les adreces que tries.",
+        "updated": "Última actualització: 22 de desembre de 2026",
+        "summary": "<strong>En resum:</strong> Voice2Mail no té comptes ni servidors propis i no arreplega dades per al seu autor. Les teues notes es guarden en el teu mòbil i s'envien amb el teu compte de correu a les adreces que tries. La veu només s'envia a un servei de transcripció si tu ho tries i ho acceptes.",
         "legal": [
             ("responsable", "Responsable", [
                 "David Martínez Peña, desenvolupador de l'app. Contacte: {mail}.",
@@ -389,18 +390,19 @@ TEXTS = {
             ]),
             ("transcripcio", "Transcripció", [
                 "<strong>En el mòbil:</strong> l'àudio es processa dins del telèfon i no s'envia enlloc. El model de veu es descarrega una vegada des de Hugging Face (huggingface.co), que rep l'adreça IP del mòbil.",
-                "<strong>Amb un servei en internet:</strong> l'àudio de cada nota s'envia a OpenAI, Groq o OpenRouter, segons tries, amb la teua clau. Si actives el resum amb IA, el text transcrit també s'envia al mateix proveïdor. El tractament el regixen les seues polítiques: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> i <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
+                "<strong>Amb un servei en internet:</strong> l'àudio de cada nota s'envia a OpenAI, Groq o OpenRouter, segons tries, amb la teua clau. L'app et demana permís abans. OpenRouter el reenvia a l'empresa que executa el model. Si actives el resum amb IA, el text transcrit també s'envia al mateix proveïdor. El tractament el regixen les seues polítiques: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> i <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
             ]),
             ("correu", "Enviament per correu", [
                 "Les notes s'envien des del teu compte de correu, a través del servidor SMTP que configures, a les adreces que tu tries. Si actives «Adjunta l'àudio», el correu porta també la gravació. El tractament en el teu proveïdor de correu el regix la seua pròpia política.",
             ]),
             ("actualitzacions", "Actualitzacions", [
-                "L'app descarrega com a molt cada 12 hores un arxiu públic ({domain}/version.json) per a saber si hi ha una versió nova, i l'APK des de GitHub si decidixes instal·lar-la. Estes peticions no inclouen cap dada teua; com en qualsevol connexió, el servidor rep l'adreça IP.",
+                "Només en la versió que es descarrega d'esta web (en Google Play les actualitzacions les gestiona la botiga): l'app descarrega com a molt cada 12 hores un arxiu públic ({domain}/version.json) per a saber si hi ha una versió nova, i l'APK des de GitHub si decidixes instal·lar-la. Estes peticions no inclouen cap dada teua; com en qualsevol connexió, el servidor rep l'adreça IP.",
             ]),
             ("permisos", "Permisos", [
                 ["<strong>Micròfon:</strong> per a gravar les notes, només mentre graves.",
                  "<strong>Internet i estat de la xarxa:</strong> per a enviar els correus, transcriure per internet, descarregar el model i saber si hi ha Wi-Fi.",
-                 "<strong>Instal·lar aplicacions:</strong> només per a instal·lar les actualitzacions de la mateixa app.",
+                 "<strong>Instal·lar aplicacions:</strong> només en la versió d'esta web, per a instal·lar les actualitzacions de la mateixa app.",
+                 "<strong>Notificacions i servei en primer pla:</strong> per a mostrar el progrés mentre es descarrega el model de veu.",
                  "<strong>Execució en segon pla:</strong> per a tornar a provar els enviaments pendents quan torna la connexió."],
             ]),
             ("drets", "Els teus drets", [
@@ -471,8 +473,8 @@ TEXTS = {
         ],
         "engine_shot_alt": "Transcription settings with “On the phone” selected, the Accurate model downloading and the speech language",
         "priv_kicker": "Privacy",
-        "priv_h2": "Your notes go to your inbox and nowhere else",
-        "priv_p": "Voice2Mail has no accounts and no servers of its own. Notes are stored on your phone and sent with your own email account.",
+        "priv_h2": "You decide where your notes go",
+        "priv_p": "Voice2Mail has no accounts and no servers of its own. Notes are stored on your phone and sent with your own email account. Only if you choose online transcription, your voice is also sent to the service you pick.",
         "priv_link": "Read the privacy policy",
         "priv_checks": [
             ("lock", "No accounts, no analytics and no ads"),
@@ -514,11 +516,11 @@ TEXTS = {
                 [("Fast · 162 MB", "about four times faster, but makes quite a few more mistakes."),
                  ("Accurate · 377 MB", "very good quality in Spanish; in Valencian it gets some words wrong. Recommended."),
                  ("Best quality · 1 GB", "the best at understanding Valencian. Needs a phone with 6 GB of RAM or more.")],
-                "<strong>With an online service.</strong> The audio is sent to OpenAI, Groq or OpenRouter with your own key. With OpenRouter you choose the model: Whisper-1 or GPT-4o transcribe. It is faster and more accurate, and costs cents per hour of audio. Create the key at <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>, <a href=\"https://console.groq.com/keys\">console.groq.com</a> or <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, paste it in the app and tap “Test the key”.",
+                "<strong>With an online service.</strong> The audio is sent to OpenAI, Groq or OpenRouter with your own key. With OpenRouter you choose the model: GPT Transcribe or Whisper large v3 turbo. It is faster and more accurate, and costs cents per hour of audio. Create the key at <a href=\"https://platform.openai.com/api-keys\">platform.openai.com</a>, <a href=\"https://console.groq.com/keys\">console.groq.com</a> or <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, paste it in the app and tap “Test the key”.",
                 "<strong>Speech language.</strong> “Same as the app” uses the language the app is in; “Automatic” detects it for each note. If you speak Valencian, choose <strong>Valencià</strong>: the model sometimes writes Central Catalan forms and the app changes them to Valencian ones (<em>aquest → este</em>, <em>avui → hui</em>).",
             ]),
             ("openrouter", "Choosing the model in OpenRouter", "openrouter", [
-                "With OpenRouter you choose <strong>whisper-1</strong> or <strong>gpt-4o-transcribe</strong> (GPT-4o transcribe), and the app saves in each note the model that transcribed it. Create your key at <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, paste it in the app and tap “Test the key”.",
+                "With OpenRouter you choose <strong>gpt-transcribe</strong> (more accurate) or <strong>whisper-large-v3-turbo</strong> (cheaper), and the app saves in each note the model that transcribed it. Create your key at <a href=\"https://openrouter.ai/keys\">openrouter.ai</a>, paste it in the app and tap “Test the key”.",
             ]),
             ("recording", "Recording a note", "grabando", [
                 ["<strong>Tap</strong> the button: recording starts and you don't need to hold it. Tap again to send, or press “Cancel”.",
@@ -535,7 +537,7 @@ TEXTS = {
                 "With <strong>“Review before sending”</strong> the app shows you the text before it goes out so you can fix it.",
             ]),
             ("settings", "Other settings", "configuracion", [
-                ["<strong>Subject:</strong> you can use variables: {date}, {time}, {duration}, {start} (the first words of the note), {resumen} (an AI summary of the note, or the first words if you turn it off), {model} (e.g. whisper-1) and {engine} (provider and model, e.g. OpenRouter · whisper-1). Under “Opening words” you choose between 3 and 7 words. The AI summary is only available with online transcription; it uses a cheap model from the same provider and your same key.",
+                ["<strong>Subject:</strong> you can use variables: {date}, {time}, {duration}, {start} (the first words of the note), {resumen} (an AI summary of the note, or the first words if you turn it off), {model} (e.g. gpt-transcribe) and {engine} (provider and model, e.g. OpenRouter · gpt-transcribe). Under “Opening words” you choose between 3 and 15 words. The AI summary is only available with online transcription; it uses a cheap model from the same provider and your same key.",
                  "<strong>Attach the audio:</strong> the email also carries the recording.",
                  "<strong>Keep the audio:</strong> how many days the recording stays on the phone after sending.",
                  "<strong>Language and theme:</strong> Spanish, Valencian or English; light, dark or system."],
@@ -555,8 +557,8 @@ TEXTS = {
         "privacy_title": "Privacy policy · Voice2Mail",
         "privacy_desc": "Voice2Mail privacy policy: no accounts or servers of its own; notes are stored on your phone and sent with your email.",
         "privacy_h1": "Privacy policy",
-        "updated": "Last updated: 19 December 2026",
-        "summary": "<strong>In short:</strong> Voice2Mail has no accounts or servers of its own and collects no data for its author. Your notes are stored on your phone and sent with your own email account to the addresses you choose.",
+        "updated": "Last updated: 22 December 2026",
+        "summary": "<strong>In short:</strong> Voice2Mail has no accounts or servers of its own and collects no data for its author. Your notes are stored on your phone and sent with your own email account to the addresses you choose. Your voice is only sent to a transcription service if you choose it and agree to it.",
         "legal": [
             ("controller", "Controller", [
                 "David Martínez Peña, the app's developer. Contact: {mail}.",
@@ -568,18 +570,19 @@ TEXTS = {
             ]),
             ("transcription", "Transcription", [
                 "<strong>On the phone:</strong> the audio is processed inside the phone and sent nowhere. The speech model is downloaded once from Hugging Face (huggingface.co), which receives the phone's IP address.",
-                "<strong>With an online service:</strong> the audio of each note is sent to OpenAI, Groq or OpenRouter, as you choose, with your own key. If you turn on the AI summary, the transcribed text is also sent to that same provider. Their policies apply: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> and <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
+                "<strong>With an online service:</strong> the audio of each note is sent to OpenAI, Groq or OpenRouter, as you choose, with your own key. The app asks for your permission first. OpenRouter forwards it to the company that runs the model. If you turn on the AI summary, the transcribed text is also sent to that same provider. Their policies apply: <a href=\"https://openai.com/policies/privacy-policy/\">OpenAI</a>, <a href=\"https://groq.com/privacy-policy/\">Groq</a> and <a href=\"https://openrouter.ai/privacy\">OpenRouter</a>.",
             ]),
             ("email", "Sending by email", [
                 "Notes are sent from your email account, through the SMTP server you set up, to the addresses you choose. If you turn on “Attach the audio”, the email also carries the recording. Your email provider's own policy applies there.",
             ]),
             ("updates", "Updates", [
-                "At most every 12 hours the app downloads a public file ({domain}/version.json) to know whether there is a new version, and the APK from GitHub if you decide to install it. These requests include none of your data; as with any connection, the server receives the IP address.",
+                "Only in the version downloaded from this website (on Google Play the store handles updates): at most every 12 hours the app downloads a public file ({domain}/version.json) to know whether there is a new version, and the APK from GitHub if you decide to install it. These requests include none of your data; as with any connection, the server receives the IP address.",
             ]),
             ("permissions", "Permissions", [
                 ["<strong>Microphone:</strong> to record notes, only while recording.",
                  "<strong>Internet and network state:</strong> to send emails, transcribe online, download the model and know whether you are on Wi-Fi.",
-                 "<strong>Install apps:</strong> only to install updates of the app itself.",
+                 "<strong>Install apps:</strong> only in the version from this website, to install updates of the app itself.",
+                 "<strong>Notifications and foreground service:</strong> to show progress while the speech model downloads.",
                  "<strong>Background work:</strong> to retry pending sends when the connection is back."],
             ]),
             ("rights", "Your rights", [

@@ -1,12 +1,12 @@
 {
-  "version": "0.7.1",
-  "build": 13,
-  "sha256": "49086f9df7aeda0f7818fa34b73b3ee111a2ead2fe525cb2a137522f0f6b0cca",
-  "size": 39229437,
+  "version": "0.7.2",
+  "build": 14,
+  "sha256": "4c9a83624236dea019fd7a8ac36a14fa6082fe450c7bcbfefd33551fe80cf0d2",
+  "size": 39237073,
   "notes": {
-    "es": "«Palabras del inicio» escribe el número de palabras (de 3 a 15) y el resumen con IA lo respeta.",
-    "ca": "«Paraules de l'inici» escriu el nombre de paraules (de 3 a 15) i el resum amb IA el respecta.",
-    "en": "“Opening words” takes the number of words (3 to 15) and the AI summary respects it."
+    "es": "La app te pide permiso antes de enviar tu voz a un servicio de internet: ábrela y acéptalo una vez para seguir grabando. Modelos nuevos en OpenRouter.",
+    "ca": "L'app et demana permís abans d'enviar la teua veu a un servei d'internet: obri-la i accepta-ho una vegada per a continuar gravant. Models nous en OpenRouter.",
+    "en": "The app asks for your permission before sending your voice to an online service: open it and agree once to keep recording. New models in OpenRouter."
   },
-  "url": "https://github.com/martinezpenya/voice2mail-web/releases/download/v0.7.1/voice2mail.apk"
+  "url": "https://github.com/martinezpenya/voice2mail-web/releases/download/v0.7.2/voice2mail.apk"
 }
